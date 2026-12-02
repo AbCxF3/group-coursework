@@ -10,37 +10,35 @@ Python analysis pipeline for estimating resting heart rate from fingertip photop
 ```text
 group-coursework/
 ├── data/
-│   ├── heart_beat_signal.csv      # Optical sensor recording (time, amplitude)
-│   └── video_of_finger.MOV        # Excluded from GitHub via .gitignore (see note below)
-├── project.ipynb                  # Main Jupyter Notebook for Problems 1 and 2
-├── group final report.docx        # Group coursework report
-├── problem1_signal.png            # Problem 1 time-domain optical signal plot
-├── problem1_spectrum.png          # Problem 1 FFT magnitude spectrum (0.5–3.0 Hz)
-├── problem2_signal.png            # Problem 2 mean grayscale intensity over time
-├── problem2_spectrum.png          # Problem 2 FFT magnitude spectrum (0.5–3.0 Hz)
+│   ├── heart_beat_signal.csv
+│   └── video_of_finger.MOV        # Copy from the coursework data ZIP
+├── project.ipynb
+├── group final report.pdf
+├── problem1_signal.png
+├── problem1_spectrum.png
+├── problem2_signal.png
+├── problem2_spectrum.png
 ├── .gitignore
 └── README.md
+```
 
-Requirements:
-Python 3.9+
-numpy
-scipy
-matplotlib
-opencv-python
-jupyter (or VS Code with the Jupyter extension)
+## Setup
 
-install the required packages with:
-pip install numpy scipy matplotlib opencv-python jupyter
+Clone the repository and open its folder:
 
-How to Run
-Clone the repository:
-git clone [https://github.com/AbCxF3/group-coursework.git](https://github.com/AbCxF3/group-coursework.git)
+```bash
+git clone https://github.com/AbCxF3/group-coursework.git
 cd group-coursework
+```
 
-Ensure both input files are in the data/ folder:
-data/heart_beat_signal.csv
-data/video_of_finger.MOV
+Install the dependencies in your Python environment:
 
-Open project.ipynb in VS Code or Jupyter Notebook and run all cells sequentially on a clean kernel (Restart & Run All).
+```bash
+python -m pip install numpy scipy matplotlib opencv-python jupyter
+```
 
-Running the notebook reproduces all console outputs and saves the four 200 dpi figures (problem1_signal.png, problem1_spectrum.png, problem2_signal.png, and problem2_spectrum.png) in the project root directory.
+## Run the Notebook
+
+1. Extract `video_of_finger.MOV` from the coursework data ZIP and place it in `data/` next to `heart_beat_signal.csv`. The video is excluded from the Git repository.
+2. Open `project.ipynb` in VS Code or Jupyter and select the Python environment where you installed the dependencies.
+3. Restart the kernel and run all cells in order. The notebook prints the heart-rate estimates and saves four figures in the repository root.
